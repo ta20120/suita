@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吹田市キャンパスライフ・ガイド</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* "パステルピンク" のためのカスタムカラースキーム */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #fcf7ff; /* 非常に淡い、ほぼ白のパステルラベンダー/ピンク */
+            color: #4c1d95; /* Contrast: Violet-900 (可読性を確保) */
+        }
+        /* 主要パステルアクセントカラー: Pink-300 (#f9a8d4) / Purple-300 (#c4b5fd) */
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(249, 168, 212, 0.4), 0 4px 6px -2px rgba(249, 168, 212, 0.2); /* パステルピンクのシャドウ */
+        }
+        .active-tab {
+            background-color: #f9a8d4; /* Pink-300 */
+            color: #4c1d95; /* Violet-900 */
+            font-weight: bold;
+            border: 2px solid #a855f7; /* Violet-500 */
+        }
+        .inactive-tab {
+            background-color: white;
+            color: #4c1d95; /* Violet-900 */
+        }
+        .spot-card {
+            transition: all 0.3s ease;
+        }
+        .hidden-spot {
+            display: none;
+        }
+        /* スクロールバーのスタイル */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fae8ff; /* Purple-50 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d8b4fe; /* Violet-300 */
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50 border-b-4 border-pink-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="font-bold text-xl text-violet-800">🎓 Suita Life Guide</div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium text-violet-600">
+                <!-- ナビゲーションリンクの順番を更新 -->
+                <a href="#transport" class="hover:text-pink-500 transition">交通アクセス</a>
+                <a href="#areas" class="hover:text-pink-500 transition">住むエリア</a>
+                <a href="#disaster" class="hover:text-pink-500 transition">防災情報</a>
+                <a href="#garbage" class="hover:text-pink-500 transition">ゴミ出し</a>
+                <a href="#weekend" class="hover:text-pink-500 transition">週末スポット</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-pink-300 text-violet-900 py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block bg-white text-pink-700 text-xs font-bold px-3 py-1 rounded-full mb-4 shadow-md border border-pink-400">祝・大学入学</div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">吹田市での新生活スタート</h1>
+            <p class="text-lg md:text-xl text-violet-700 leading-relaxed max-w-2xl mx-auto">
+                大阪府北部、「大学のまち」吹田市へようこそ。<br>
+                夢と希望あふれるキャンパスライフを、ここ吹田で実現しましょう！
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- SECTION 1: Transport Access -->
+        <section id="transport" class="py-16 px-4 max-w-5xl mx-auto border-b border-pink-100">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-violet-800 mb-4 border-l-4 border-pink-400 pl-4">1. 抜群の交通アクセス</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    吹田市は鉄道網が非常に発達しており、大阪の中心部（梅田・大阪・新大阪）への移動が短時間で可能です。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <!-- Text Content: Lines -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-violet-700 mb-2">主要な鉄道路線と特徴</h3>
+                    <div class="bg-white p-4 rounded-xl shadow-md border-l-4 border-pink-400">
+                        <div class="font-bold text-pink-700">JR京都線</div>
+                        <div class="text-sm text-gray-600 mt-1">吹田駅・岸辺駅</div>
+                        <p class="text-sm mt-2">最強の速達性。大阪駅まで約9分、新大阪まで約5分。京都・神戸方面へも一本でアクセス可能。</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md border-l-4 border-fuchsia-400">
+                        <div class="font-bold text-fuchsia-700">北大阪急行電鉄</div>
+                        <div class="text-sm text-gray-600 mt-1">江坂駅・桃山台駅</div>
+                        <p class="text-sm mt-2">御堂筋線直通。梅田、なんば、天王寺へ乗り換えなし。江坂は特に人気のエリア。</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-md border-l-4 border-violet-400">
+                        <div class="font-bold text-violet-700">阪急千里線</div>
+                        <div class="text-sm text-gray-600 mt-1">関大前駅・北千里駅</div>
+                        <p class="text-sm mt-2">関西大学への通学ならここ。梅田方面へのアクセスも良好な学生街ライン。</p>
+                    </div>
+                </div>
+
+                <!-- Chart Container -->
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-pink-100">
+                    <h3 class="text-center font-bold text-violet-700 mb-4">主要駅への所要時間 (目安)</h3>
+                    <div class="chart-container">
+                        <canvas id="transportChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-400 mt-2">日中平常時の目安時間です</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Living Areas -->
+        <section id="areas" class="py-16 px-4 bg-pink-100 border-b border-pink-100">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-10 text-center">
+                    <h2 class="text-3xl font-bold text-violet-800 mb-4 inline-block border-b-4 border-pink-400 pb-2">2. 学生に優しいエリア選び</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto mt-4">
+                        あなたの重視するライフスタイルに合わせて、住む場所を選んでみましょう。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Interaction Controls -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <p class="text-sm font-bold text-pink-500 uppercase tracking-wider mb-2">エリアを選択</p>
+                        
+                        <button onclick="updateArea('kandaimae')" id="btn-kandaimae" class="w-full text-left p-4 rounded-xl border-2 transition-all active-tab shadow-lg">
+                            <div class="font-bold text-lg">関大前エリア</div>
+                            <div class="text-xs opacity-90 mt-1">阪急千里線</div>
+                        </button>
+
+                        <!-- 新しいボタンを追加 -->
+                        <button onclick="updateArea('suita')" id="btn-suita" class="w-full text-left p-4 rounded-xl border-2 transition-all inactive-tab hover:bg-pink-50 hover:border-pink-300">
+                            <div class="font-bold text-lg">JR吹田エリア</div>
+                            <div class="text-xs opacity-90 mt-1">JR京都線</div>
+                        </button>
+                        
+                        <button onclick="updateArea('esaka')" id="btn-esaka" class="w-full text-left p-4 rounded-xl border-2 transition-all inactive-tab hover:bg-pink-50 hover:border-pink-300">
+                            <div class="font-bold text-lg">江坂エリア</div>
+                            <div class="text-xs opacity-90 mt-1">北大阪急行線</div>
+                        </button>
+
+                        <button onclick="updateArea('kishibe')" id="btn-kishibe" class="w-full text-left p-4 rounded-xl border-2 transition-all inactive-tab hover:bg-pink-50 hover:border-pink-300">
+                            <div class="font-bold text-lg">岸辺エリア</div>
+                            <div class="text-xs opacity-90 mt-1">JR京都線</div>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Content Area -->
+                    <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-pink-200 shadow-2xl flex flex-col md:flex-row gap-6">
+                        <!-- Text Details -->
+                        <div class="md:w-1/2 flex flex-col justify-center">
+                            <h3 id="area-title" class="text-2xl font-bold text-violet-800 mb-2">関大前エリア</h3>
+                            <div id="area-tags" class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-pink-200 text-pink-800 text-xs rounded-full font-bold">学生街</span>
+                                <span class="px-2 py-1 bg-red-200 text-red-800 text-xs rounded-full font-bold">飲食店多数</span>
+                            </div>
+                            <p id="area-desc" class="text-gray-600 leading-relaxed mb-4">
+                                関西大学千里山キャンパスの最寄り駅。学生向けの飲食店や安価なスーパー、賃貸物件が多く集まっています。活気があり、初めての一人暮らしでも寂しくない、THE・学生街の環境です。
+                            </p>
+                            <div class="bg-pink-100 p-3 rounded-lg border border-pink-300">
+                                <span class="text-pink-800 text-sm font-bold">💡 ポイント:</span>
+                                <span id="area-point" class="text-violet-900 text-sm ml-1">食費を抑えたい、友達と近くに住みたい人におすすめ！</span>
+                            </div>
+                        </div>
+
+                        <!-- Radar Chart -->
+                        <div class="md:w-1/2 flex items-center justify-center bg-pink-50 rounded-2xl p-2 shadow-inner border border-pink-100">
+                            <div class="chart-container">
+                                <canvas id="areaRadarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Disaster Preparedness (元SECTION 4) -->
+        <section id="disaster" class="py-16 px-4 max-w-5xl mx-auto border-t border-pink-100">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-violet-800 mb-4 border-l-4 border-pink-400 pl-4">3. 安心して暮らすための防災情報</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    吹田市は安全な街ですが、日本に住む上で地震や台風への備えは大切です。学生生活を送る上で最低限知っておきたい防災・減災情報をまとめました。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Card 1: Main Risks -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-8 border-rose-300">
+                    <h3 class="font-bold text-xl text-rose-600 mb-3 flex items-center">
+                        <span class="text-2xl mr-2">⚠️</span> 吹田市の主な災害リスク
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                        <li><span class="font-semibold">地震:</span> 南海トラフ巨大地震の発生確率は高いとされています。家具の固定が重要です。</li>
+                        <li><span class="font-semibold">台風・豪雨:</span> 淀川水系に近い地域では浸水リスクがあります。早めの情報収集と避難が必要です。</li>
+                    </ul>
+                    <p class="text-sm mt-4 text-gray-500">
+                        👉 入居したらすぐに、お住まいの地域のハザードマップ（浸水想定区域図など）を確認しましょう。
+                    </p>
+                </div>
+
+                <!-- Card 2: Essential Preparation -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-8 border-fuchsia-300">
+                    <h3 class="font-bold text-xl text-fuchsia-600 mb-3 flex items-center">
+                        <span class="text-2xl mr-2">🎒</span> 学生のための備蓄品
+                    </h3>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                        <li><span class="font-semibold">水・食料:</span> 3日分の水（9L）と非常食（乾パン、缶詰、栄養補助食品など）。</li>
+                        <li><span class="font-semibold">貴重品:</span> 現金（小銭含む）、身分証のコピー、携帯充電器（モバイルバッテリー）。</li>
+                        <li><span class="font-semibold">その他:</span> 懐中電灯、軍手、常備薬、ホイッスル。</li>
+                    </ul>
+                    <p class="text-sm mt-4 text-gray-500">
+                        👉 避難が必要な場合にすぐに持ち出せるよう、リュックにまとめて玄関付近に置いておきましょう。
+                    </p>
+                </div>
+
+                <!-- Card 3: Evacuation & Communication -->
+                <div class="md:col-span-2 bg-pink-100 p-6 rounded-2xl shadow-inner border-l-4 border-pink-400">
+                    <h3 class="font-bold text-xl text-pink-700 mb-3 flex items-center">
+                        <span class="text-2xl mr-2">📍</span> 避難場所の確認と連絡手段
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-700">
+                        <div>
+                            <p class="font-bold text-violet-700">1. 避難場所の把握</p>
+                            <p>自宅から一番近い小中学校や公園などの「指定避難所」を地図で確認。実際に歩いて経路を把握しておくと安心です。</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-violet-700">2. 安否確認方法</p>
+                            <p>家族や友人と、災害時の連絡手段（災害用伝言ダイヤル171、SNSなど）と集合場所をあらかじめ決めておきましょう。</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-violet-700">3. 大学との連携</p>
+                            <p>大学の緊急連絡システムへの登録を忘れずに。講義の休講情報や安否確認に使われます。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION 4: Garbage Rules (元SECTION 5) -->
+        <section id="garbage" class="py-16 px-4 max-w-5xl mx-auto border-t border-pink-100 bg-pink-50">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-violet-800 mb-4 border-l-4 border-pink-400 pl-4">4. 吹田市のゴミ出しルール</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    吹田市では細かい分別ルールがあります。アパート・マンションの指定されたゴミ収集場所と、地域の収集カレンダーを必ず確認しましょう。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Rule 1: 燃やすごみ (Burnable) -->
+                <div class="bg-white p-5 rounded-xl shadow-lg border-t-4 border-rose-400">
+                    <h3 class="font-bold text-lg text-rose-700 mb-2 flex items-center">
+                        <span class="text-2xl mr-2">🔥</span> 燃やすごみ（週2回）
+                    </h3>
+                    <p class="text-sm text-gray-600">台所ごみ、紙くず、ゴム製品、衣類など。</p>
+                    <ul class="list-disc pl-5 mt-2 text-xs text-gray-500 space-y-1">
+                        <li><span class="font-bold">袋:</span> 透明・半透明の袋を使用。</li>
+                        <li><span class="font-bold">注意:</span> 水分はしっかり切る。</li>
+                    </ul>
+                </div>
+
+                <!-- Rule 2: プラスチック製容器包装 (Plastic Containers) -->
+                <div class="bg-white p-5 rounded-xl shadow-lg border-t-4 border-pink-400">
+                    <h3 class="font-bold text-lg text-pink-700 mb-2 flex items-center">
+                        <span class="text-2xl mr-2">♻️</span> プラ（週1回）
+                    </h3>
+                    <p class="text-sm text-gray-600">ペットボトルのキャップ・ラベル、食品トレイ、レジ袋、お菓子の袋など「プラマーク」がついたもの。</p>
+                    <ul class="list-disc pl-5 mt-2 text-xs text-gray-500 space-y-1">
+                        <li><span class="font-bold">袋:</span> 市販の無色透明または半透明の袋を使用。</li>
+                        <li><span class="font-bold">注意:</span> 汚れを落としてから出す（軽く水洗いなど）。</li>
+                    </ul>
+                </div>
+
+                <!-- Rule 3: 資源ごみ (Recyclables) -->
+                <div class="bg-white p-5 rounded-xl shadow-lg border-t-4 border-violet-400">
+                    <h3 class="font-bold text-lg text-violet-700 mb-2 flex items-center">
+                        <span class="text-2xl mr-2">🍾</span> 資源ごみ（月2回）
+                    </h3>
+                    <p class="text-sm text-gray-600">びん、かん、ペットボトル本体、新聞・雑誌、段ボール、蛍光管など。</p>
+                    <ul class="list-disc pl-5 mt-2 text-xs text-gray-500 space-y-1">
+                        <li><span class="font-bold">分別:</span> 品目ごとに透明・半透明の袋に分けて出す。</li>
+                        <li><span class="font-bold">注意:</span> ペットボトルはキャップとラベルを取り、軽くすすぐ。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Important Note -->
+            <div class="mt-8 p-4 bg-white border-2 border-pink-300 rounded-xl text-violet-800">
+                <p class="font-bold text-pink-600 mb-1">📢 最重要チェックポイント</p>
+                <p class="text-sm">
+                    ゴミ出しの曜日と時間は、地域（丁目やマンション）によって異なります。必ず入居時に渡される<span class="font-bold">「ゴミ収集カレンダー」</span>を確認し、前日の夜や収集後の時間帯に出さないよう注意しましょう。
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Weekend Spots (元SECTION 3) -->
+        <section id="weekend" class="py-16 px-4 max-w-6xl mx-auto border-t border-pink-100 bg-pink-50">
+            <div class="mb-8 flex flex-col md:flex-row justify-between items-end border-b border-pink-200 pb-4">
+                <div class="mb-4 md:mb-0">
+                    <h2 class="text-3xl font-bold text-violet-800 border-l-4 border-pink-400 pl-4">5. 週末のおすすめスポット</h2>
+                    <p class="text-gray-600 mt-2">大学生活を彩るレジャー・文化施設。気分に合わせて行き先を選ぼう。</p>
+                </div>
+                
+                <!-- Filters -->
+                <div class="flex space-x-2">
+                    <button onclick="filterSpots('all')" class="px-3 py-1 text-sm rounded-full bg-violet-600 text-white hover:bg-violet-500 transition shadow-md">すべて</button>
+                    <!-- フィルターの色もパステル調に変更 -->
+                    <button onclick="filterSpots('leisure')" class="px-3 py-1 text-sm rounded-full bg-pink-200 text-pink-700 hover:bg-pink-300 transition">レジャー</button>
+                    <button onclick="filterSpots('shopping')" class="px-3 py-1 text-sm rounded-full bg-red-200 text-red-700 hover:bg-red-300 transition">買い物</button>
+                    <button onclick="filterSpots('culture')" class="px-3 py-1 text-sm rounded-full bg-fuchsia-200 text-fuchsia-700 hover:bg-fuchsia-300 transition">文化・学び</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Spot 1 -->
+                <div class="spot-card group bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="leisure culture">
+                    <div class="h-40 bg-gradient-to-br from-pink-300 to-rose-400 flex items-center justify-center text-white text-5xl font-extrabold">
+                        💖
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-violet-800">太陽の塔・万博公園</h3>
+                            <span class="text-xs bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full">自然</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">吹田のシンボル。広大な自然文化園でのピクニックや、内部公開されている太陽の塔の見学が可能。</p>
+                    </div>
+                </div>
+
+                <!-- Spot 2 -->
+                <div class="spot-card group bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="shopping leisure">
+                    <div class="h-40 bg-gradient-to-br from-red-300 to-fuchsia-400 flex items-center justify-center text-white text-5xl font-extrabold">
+                        🛍️
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-violet-800">EXPOCITY</h3>
+                            <span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">買い物・遊び</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">西日本最大級の複合施設。ららぽーとでの買い物、ニフレル（水族館）、大観覧車など一日中遊べる。</p>
+                    </div>
+                </div>
+
+                <!-- Spot 3 -->
+                <div class="spot-card group bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="culture">
+                    <div class="h-40 bg-gradient-to-br from-fuchsia-300 to-violet-400 flex items-center justify-center text-white text-5xl font-extrabold">
+                        🌍
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-violet-800">国立民族学博物館</h3>
+                            <span class="text-xs bg-fuchsia-100 text-fuchsia-700 px-2 py-0.5 rounded-full">みんぱく</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">世界中の文化や歴史に触れられる大規模博物館。大学生の知的好奇心を強烈に刺激する場所。</p>
+                    </div>
+                </div>
+
+                <!-- Spot 4 -->
+                <div class="spot-card group bg-white rounded-xl shadow-md overflow-hidden card-hover" data-category="leisure">
+                    <div class="h-40 bg-gradient-to-br from-violet-300 to-indigo-400 flex items-center justify-center text-white text-5xl font-extrabold">
+                        ⚽
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-violet-800">Panasonic Stadium</h3>
+                            <span class="text-xs bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full">スポーツ</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">ガンバ大阪のホームスタジアム。臨場感あふれるサッカー観戦で熱くなれるスポット。</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="bg-violet-800 text-pink-200 py-8 text-center mt-12">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="mb-2 font-bold text-pink-100">Have a wonderful campus life in Suita!</p>
+            <p class="text-sm">吹田市は便利さと楽しさが詰まった街です。新生活、楽しんでくださいね。</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. Transport Bar Chart ---
+        const ctxTransport = document.getElementById('transportChart').getContext('2d');
+        new Chart(ctxTransport, {
+            type: 'bar',
+            data: {
+                labels: ['JR吹田→新大阪', 'JR吹田→大阪', '江坂→梅田', '江坂→なんば', '万博公園→伊丹空港'],
+                datasets: [{
+                    label: '所要時間（分）',
+                    data: [5, 9, 11, 20, 25], // Estimated times based on text/general knowledge for context
+                    backgroundColor: [
+                        'rgba(249, 168, 212, 0.9)', // Pink-300
+                        'rgba(251, 207, 232, 0.9)', // Pink-200
+                        'rgba(232, 121, 249, 0.9)', // Fuchsia-300
+                        'rgba(240, 171, 252, 0.9)', // Fuchsia-200
+                        'rgba(192, 132, 252, 0.9)' // Violet-400 
+                    ],
+                    borderColor: [
+                        'rgb(249, 168, 212)',
+                        'rgb(251, 207, 232)',
+                        'rgb(232, 121, 249)',
+                        'rgb(240, 171, 252)',
+                        'rgb(192, 132, 252)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: '分' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.raw + ' 分';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- 2. Area Interactive Logic ---
+        const areaData = {
+            kandaimae: {
+                title: "関大前エリア",
+                desc: "関西大学千里山キャンパスの最寄り駅。学生向けの飲食店や安価なスーパー、賃貸物件が多く集まっています。活気があり、初めての一人暮らしでも寂しくない、THE・学生街の環境です。",
+                tags: [
+                    {text: "学生街", color: "pink"},
+                    {text: "賑やか", color: "red"},
+                    {text: "家賃手頃", color: "rose"}
+                ],
+                point: "食費を抑えたい、友達と近くに住みたい人におすすめ！",
+                radarData: [10, 7, 9, 6] // Student Vibe, Convenience, Cheap Cost, City Access
+            },
+            // JR吹田エリアを追加
+            suita: {
+                title: "JR吹田エリア",
+                desc: "JR京都線の快速停車駅（一部）。駅直結の商業施設や、昔ながらの賑やかな商店街があり、生活の利便性が非常に高いのが特徴です。新大阪や大阪へのアクセスを重視しつつ、利便性の高い場所で暮らしたい方におすすめです。",
+                tags: [
+                    {text: "商店街", color: "rose"},
+                    {text: "快速停車", color: "fuchsia"},
+                    {text: "生活至便", color: "pink"}
+                ],
+                point: "大阪駅・新大阪駅へのアクセスを最重視するならココ！",
+                radarData: [7, 9, 7, 10] // Student Vibe, Convenience, Cheap Cost, City Access
+            },
+            esaka: {
+                title: "江坂エリア",
+                desc: "御堂筋線直通の利便性が人気。オフィス街と商業地が融合しており、東急ハンズや24時間スーパー、カフェなどが充実。都会的な生活を送りたい学生に最適です。",
+                tags: [
+                    {text: "都会的", color: "purple"},
+                    {text: "御堂筋線直通", color: "fuchsia"},
+                    {text: "買い物便利", color: "pink"}
+                ],
+                point: "アルバイトや就活で大阪市内によく行く人におすすめ！",
+                radarData: [5, 10, 6, 10]
+            },
+            kishibe: {
+                title: "岸辺エリア",
+                desc: "JR京都線が利用可能で、大阪・京都両方へのアクセスが抜群。駅前は再開発で綺麗になっており、商業施設もあります。穴場的なエリアで落ち着いています。",
+                tags: [
+                    {text: "JR利用", color: "rose"},
+                    {text: "再開発", color: "pink"},
+                    {text: "アクセス最強", color: "fuchsia"}
+                ],
+                point: "京都方面へも行きたい、静かで便利な場所に住みたい人におすすめ！",
+                radarData: [4, 8, 8, 9]
+            }
+        };
+
+        let radarChart;
+
+        function initRadarChart() {
+            const ctxRadar = document.getElementById('areaRadarChart').getContext('2d');
+            radarChart = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['学生の多さ・活気', '生活利便性(買物)', 'コスパ(家賃/食費)', '都心アクセス'],
+                    datasets: [{
+                        label: 'エリア特性',
+                        data: areaData.kandaimae.radarData,
+                        fill: true,
+                        backgroundColor: 'rgba(249, 168, 212, 0.4)', // Pink-300 (パステル調の透明度)
+                        borderColor: 'rgb(249, 168, 212)',
+                        pointBackgroundColor: 'rgb(249, 168, 212)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(249, 168, 212)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: false },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            ticks: { display: false } // Hide numbers for cleaner look
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function updateArea(areaKey) {
+            const data = areaData[areaKey];
+            
+            // Update Text
+            document.getElementById('area-title').textContent = data.title;
+            document.getElementById('area-desc').textContent = data.desc;
+            document.getElementById('area-point').textContent = data.point;
+
+            // Update Tags
+            const tagContainer = document.getElementById('area-tags');
+            tagContainer.innerHTML = '';
+            data.tags.forEach(tag => {
+                const span = document.createElement('span');
+                // カラークラスをパステル調にマッピング
+                let colorClass = `bg-${tag.color}-200 text-${tag.color}-700`;
+                if (tag.color === 'pink') colorClass = `bg-pink-200 text-pink-800`;
+                if (tag.color === 'red') colorClass = `bg-red-200 text-red-800`;
+                if (tag.color === 'rose') colorClass = `bg-rose-200 text-rose-800`;
+                if (tag.color === 'fuchsia') colorClass = `bg-fuchsia-200 text-fuchsia-800`;
+                if (tag.color === 'purple') colorClass = `bg-violet-200 text-violet-800`;
+
+                span.className = `px-2 py-1 ${colorClass} text-xs rounded-full font-bold`;
+                span.innerText = tag.text;
+                tagContainer.appendChild(span);
+            });
+
+            // Update Buttons
+            ['kandaimae', 'suita', 'esaka', 'kishibe'].forEach(key => { // ボタンキーリストを更新
+                const btn = document.getElementById(`btn-${key}`);
+                const isActive = key === areaKey;
+                
+                // Active/Inactive styles
+                btn.classList.toggle('active-tab', isActive);
+                btn.classList.toggle('inactive-tab', !isActive);
+                
+                // Hover styles for inactive button
+                btn.classList.toggle('hover:bg-pink-50', !isActive);
+                btn.classList.toggle('hover:border-pink-300', !isActive);
+            });
+
+            // Update Chart
+            radarChart.data.datasets[0].data = data.radarData;
+            radarChart.update();
+        }
+
+        // --- 3. Spot Filter Logic ---
+        function filterSpots(category) {
+            const spots = document.querySelectorAll('.spot-card');
+            spots.forEach(spot => {
+                if (category === 'all' || spot.dataset.category.includes(category)) {
+                    spot.classList.remove('hidden-spot');
+                    // Add simple animation
+                    spot.style.opacity = '0';
+                    setTimeout(() => spot.style.opacity = '1', 50);
+                } else {
+                    spot.classList.add('hidden-spot');
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initRadarChart();
+        });
+
+    </script>
+</body>
+</html>
